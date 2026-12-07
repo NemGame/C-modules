@@ -28,12 +28,10 @@
  */
 #define CANVAS_TEXT_LOAD_DEFAULT_FONT 0
 
-#pragma region Helpers
-
-#pragma endregion
-
-#ifndef color_t
-#error "ERROR WHILE INITIALIZING canvas_text.hpp: color_t was not defined (this is not supposed to happen)"
+#if CANVAS_TEXT_LOAD_DEFAULT_FONT
+#ifndef DefaultFontData
+#error "You must include the default font data header (typically canvas_default_font_data.hpp) before including this file if CANVAS_TEXT_LOAD_DEFAULT_FONT is set to 1"
+#endif
 #endif
 
 #ifndef MAXUINT8
@@ -146,7 +144,6 @@ public:
 };
 
 #if CANVAS_TEXT_LOAD_DEFAULT_FONT
-static_assert(sizeof(DefaultFontData) > 0);  // default_font_data.hpp must be included before canvas_text.hpp if CANVAS_TEXT_LOAD_DEFAULT_FONT is defined
 #include "text/font_data.hpp"
 CanvasFontSimple<true>* cachedDefaultFont;
 CanvasFontSimple<true> GetDefaultFont(void) {
